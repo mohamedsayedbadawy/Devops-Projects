@@ -1,0 +1,90 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+Vagrant.configure('2') do |config|
+  
+  # ========================================
+  # VM1: Nginx Web Server
+  # ========================================
+  config.vm.define "webserver" do |web|
+    web.vm.box = 'generic/ubuntu2204'
+    web.vm.network "private_network", ip: '192.168.56.11'
+    web.vm.hostname = "webserver-nginx"
+    web.vm.provider "virtualbox" do |vb|
+      vb.name = "vprofile-web01"
+      vb.cpus = 1
+      vb.memory = 800
+    end
+    
+    # Provision with Nginx setup script
+    web.vm.provision "shell", path: "provisioners/nginx_setup.sh"
+  end
+  
+  # ========================================
+  # VM2: Tomcat Application Server
+  # ========================================
+  config.vm.define "tomcat-tier" do |app|
+    app.vm.box = 'generic/ubuntu2204'
+    app.vm.network "private_network", ip: '192.168.56.12'
+    app.vm.hostname = "tomcat-tier"
+    app.vm.provider "virtualbox" do |vb|
+      vb.name = "vprofile-app01"
+      vb.cpus = 1
+      vb.memory = 4200
+    end
+    
+    # Provision with Tomcat setup script
+    app.vm.provision "shell", path: "provisioners/tomcat_setup.sh"
+  end
+  
+  # ========================================
+  # VM3: RabbitMQ Message Queue
+  # ========================================
+  config.vm.define "rabbitMQ-tier" do |rmq|
+    rmq.vm.box = 'generic/centos9s'
+    rmq.vm.network "private_network", ip: '192.168.56.13'
+    rmq.vm.hostname = "rabbitMQ-tier"
+    rmq.vm.provider "virtualbox" do |vb|
+      vb.name = "vprofile-rmq01"
+      vb.cpus = 1
+      vb.memory = 600
+    end
+    
+    # Provision with RabbitMQ setup script
+    rmq.vm.provision "shell", path: "provisioners/rabbitmq_setup.sh"
+  end
+  
+  # ========================================
+  # VM4: Memcached Cache Server
+  # ========================================
+  config.vm.define "memcached-tier" do |mc|
+    mc.vm.box = 'generic/centos9s'
+    mc.vm.network "private_network", ip: '192.168.56.14'
+    mc.vm.hostname = "memcached-tier"
+    mc.vm.provider "virtualbox" do |vb|
+      vb.name = "vprofile-mc01"
+      vb.cpus = 1
+      vb.memory = 900
+    end
+    
+    # Provision with Memcached setup script
+    mc.vm.provision "shell", path: "provisioners/memcached_setup.sh"
+  end
+  
+  # ========================================
+  # VM5: MariaDB Database
+  # ========================================
+  config.vm.define "DataBase-tier" do |db|
+    db.vm.box = 'generic/centos9s'
+    db.vm.network "private_network", ip: '192.168.56.15'
+    db.vm.hostname = "DataBase-tier"
+    db.vm.provider "virtualbox" do |vb|
+      vb.name = "vprofile-db01"
+      vb.cpus = 1
+      vb.memory = 2048
+    end
+    
+    # Provision with MariaDB setup script
+    db.vm.provision "shell", path: "provisioners/mysql_setup.sh"
+  end
+  
+end
