@@ -1,5 +1,7 @@
 # VProfile Multi-Tier Web Application Stack
 
+![VProfile Multi-Tier Architecture](architecture-diagram.png)
+
 A complete, production-ready multi-tier web application infrastructure automated with Vagrant and Shell provisioning scripts. This project demonstrates a full-stack deployment with web server, application server, message queue, caching layer, and database tier.
 
 ## 📋 Table of Contents
