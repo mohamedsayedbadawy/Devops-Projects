@@ -528,13 +528,6 @@ Contributions are welcome! Here's how you can help:
 
 This project is provided as-is for educational and development purposes.
 
-## 📧 Support
-
-For issues and questions:
-- Check the [Troubleshooting](#troubleshooting) section
-- Review Vagrant logs: `vagrant up --debug`
-- Check individual VM logs via SSH
-- Open an issue in the repository
 
 ## 🙏 Acknowledgments
 
